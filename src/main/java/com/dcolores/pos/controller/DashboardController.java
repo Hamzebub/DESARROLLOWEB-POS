@@ -55,4 +55,9 @@ public class DashboardController {
         model.addAttribute("ultimasVentasDTO", listaDTO);
         return "menu";
     }
+    
+    @GetMapping("/403")
+    public String accesoDenegado() {
+        return "error/403";
+    }
 }

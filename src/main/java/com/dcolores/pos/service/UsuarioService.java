@@ -2,6 +2,8 @@ package com.dcolores.pos.service;
 
 import com.dcolores.pos.entity.Usuario;
 import com.dcolores.pos.repository.UsuarioRepository;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,9 +14,11 @@ import java.util.List;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Usuario> listarTodos() {
@@ -49,8 +53,9 @@ public class UsuarioService {
         }
 
         if (tieneContrasena) {
-            usuarioAGuardar.setPassword(password);
-            usuarioAGuardar.setPassword_hash(password);
+        		String passwordEncriptada = passwordEncoder.encode(password);
+            usuarioAGuardar.setPassword(passwordEncriptada);
+            usuarioAGuardar.setPassword_hash(passwordEncriptada);
         }
 
         return usuarioRepository.save(usuarioAGuardar);
