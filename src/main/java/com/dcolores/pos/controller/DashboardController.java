@@ -8,7 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.dcolores.pos.controller.PosController.VentaMock;
+
 import com.dcolores.pos.model.VentaDashboardDTO;
 import com.dcolores.pos.repository.MermaRepository;
 import com.dcolores.pos.repository.VentaRepository;
@@ -59,5 +59,40 @@ public class DashboardController {
     @GetMapping("/403")
     public String accesoDenegado() {
         return "error/403";
+    }
+    
+ // Renombramos estas clases internas a "Mock" para que NO colisionen con tu Entity Venta.java
+    public static class VentaMock {
+        private String hora;
+        private String producto;
+        private String total;
+        private String medioPago;
+
+        public VentaMock(String hora, String producto, String total, String medioPago) {
+            this.hora = hora; this.producto = producto; this.total = total; this.medioPago = medioPago;
+        }
+        public String getHora() { return hora; }
+        public String getProducto() { return producto; }
+        public String getTotal() { return total; }
+        public String getMedioPago() { return medioPago; }
+    }
+
+    public static class ProductoMock {
+        private String codigo, nombre, categoria, pCompra, pVenta, estado;
+        private int stockAct, stockMin;
+
+        public ProductoMock(String codigo, String nombre, String categoria, int stockAct, int stockMin, String pCompra, String pVenta, String estado) {
+            this.codigo = codigo; this.nombre = nombre; this.categoria = categoria;
+            this.stockAct = stockAct; this.stockMin = stockMin; 
+            this.pCompra = pCompra; this.pVenta = pVenta; this.estado = estado;
+        }
+        public String getCodigo() { return codigo; }
+        public String getNombre() { return nombre; }
+        public String getCategoria() { return categoria; }
+        public int getStockAct() { return stockAct; }
+        public int getStockMin() { return stockMin; }
+        public String getPCompra() { return pCompra; }
+        public String getPVenta() { return pVenta; }
+        public String getEstado() { return estado; }
     }
 }

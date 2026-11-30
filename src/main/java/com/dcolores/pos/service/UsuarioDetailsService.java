@@ -32,6 +32,7 @@ public class UsuarioDetailsService implements UserDetailsService {
                 : u.getUsername();
         
         return new UsuarioPrincipal(
+        		u.getId_usuario(),
         		_user.getUsername(),
         		_user.getPassword(),
         		_user.isEnabled(),
