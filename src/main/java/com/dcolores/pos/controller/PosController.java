@@ -68,7 +68,7 @@ public class PosController {
     		if (auth != null && auth.getPrincipal() instanceof UsuarioPrincipal up) {
     	        idUsuario = up.getId();
     	    }
-    		Optional<Caja> c = cajaRepository.findCajaAbiertaPorUsuario(idUsuario, "ABIERTA");
+    		Optional<Caja> c = cajaRepository.findCajaAbiertaPorUsuario(5L, "ABIERTA");
     		model.addAttribute("caja", c);
     		   		
     		

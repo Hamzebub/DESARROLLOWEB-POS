@@ -61,7 +61,7 @@ public class DashboardController {
         return "error/403";
     }
     
- // Renombramos estas clases internas a "Mock" para que NO colisionen con tu Entity Venta.java
+ 
     public static class VentaMock {
         private String hora;
         private String producto;

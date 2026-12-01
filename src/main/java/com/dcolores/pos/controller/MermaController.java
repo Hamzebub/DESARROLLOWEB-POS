@@ -1,10 +1,12 @@
 package com.dcolores.pos.controller;
 
+import com.dcolores.pos.config.UsuarioPrincipal;
 import com.dcolores.pos.entity.Merma;
 import com.dcolores.pos.repository.MermaRepository;
 import com.dcolores.pos.repository.ProductoRepository;
 import com.dcolores.pos.service.MermaService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,7 +31,13 @@ public class MermaController {
     }
 
     @PostMapping("/merma/guardar")
-    public String guardarMerma(Merma merma) {
+    public String guardarMerma(Merma merma,Authentication auth) {
+    		Long idUsuario =null;
+			if (auth != null && auth.getPrincipal() instanceof UsuarioPrincipal up) {
+			idUsuario = up.getId();
+		}
+		merma.getUsuario().setId_usuario(idUsuario);
+		
         mermaService.registrarMerma(merma);
         return "redirect:/merma";
     }
